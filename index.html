@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#efd2ab"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>JARVIS</title>
 <style>
-:root{--bg:#efd2ab;--pn:#ffe4c4;--ln:#d9b48a;--tx:#3a1a14;--dm:#7a5a45;--acc:#9e1b32;--red:#9e1b32;--glass:rgba(255,238,214,.78)}
+:root{--bg:#efd2ab;--pn:#ffe4c4;--ln:#d9b48a;--tx:#3a1a14;--dm:#7a5a45;--acc:#9e1b32;--red:#9e1b32;--glass:rgba(255,238,214,.78);--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#d6ad7e transparent}html,body{height:100%;margin:0;overflow:hidden}
 body{background:radial-gradient(900px 650px at 28% 18%,#fff3e0,transparent 62%),radial-gradient(800px 700px at 78% 88%,#f3c79c,transparent 60%),var(--bg);color:var(--tx);font:15px/1.5 Georgia,"Times New Roman",serif}
 canvas{display:block}button{font-family:inherit}
@@ -15,14 +15,14 @@ h3{margin:0 0 10px;font:600 11px Georgia,serif;letter-spacing:.28em;color:var(--
 #logo{position:absolute;left:28px;top:22px;font:600 20px Georgia,serif;letter-spacing:.45em;color:var(--acc)}
 #logo small{display:block;font:400 10px Georgia,serif;letter-spacing:.3em;color:var(--dm);margin-top:2px;text-transform:uppercase}
 #nodes{position:absolute;left:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
-.node{display:flex;align-items:center;gap:10px;min-width:142px;border:1px solid #d6ad7e;color:var(--tx);background:linear-gradient(#fff7ea,#ffe2c0);border-radius:14px;padding:10px 16px;font:600 10.5px Georgia,serif;letter-spacing:.22em;cursor:pointer;transition:.15s;box-shadow:0 4px 0 #d0a272,0 12px 20px -8px rgba(58,26,20,.4)}
+.node{display:flex;align-items:center;gap:10px;min-width:142px;border:1px solid #d6ad7e;color:var(--tx);background:linear-gradient(#fff7ea,#ffe2c0);border-radius:14px;padding:10px 16px;font:600 10.5px var(--sans);letter-spacing:.22em;cursor:pointer;transition:.15s;box-shadow:0 4px 0 #d0a272,0 12px 20px -8px rgba(58,26,20,.4)}
 .node i{font-style:normal;font-size:14px;color:var(--acc);letter-spacing:0;width:16px;text-align:center}
 .node:hover{transform:translateY(-2px);box-shadow:0 6px 0 #d0a272,0 16px 24px -8px rgba(58,26,20,.4)}
 .node:active{transform:translateY(3px);box-shadow:0 1px 0 #d0a272,0 4px 8px -4px rgba(58,26,20,.4)}
 .node.on{background:linear-gradient(#b8233d,#8f152a);border-color:#7a1226;color:#fff1de;box-shadow:0 4px 0 #6a0f20,0 14px 24px -8px rgba(158,27,50,.65)}.node.on i{color:#ffd9b8}
 #hud{position:absolute;left:0;right:420px;bottom:34px;display:flex;flex-direction:column;align-items:center;gap:10px}
 #status{font-size:11px;letter-spacing:.38em;color:var(--acc)}#wv{width:220px;height:28px}#acts{display:flex;gap:12px}
-#vm,#term{border-radius:30px;padding:12px 24px;font:700 10.5px Georgia,serif;letter-spacing:.24em;cursor:pointer;transition:.15s}
+#vm,#term{border-radius:30px;padding:12px 24px;font:700 10.5px var(--sans);letter-spacing:.24em;cursor:pointer;transition:.15s}
 #vm{border:1px solid #7a1226;color:#fff1de;background:linear-gradient(#b8233d,#8f152a);box-shadow:0 4px 0 #6a0f20,0 12px 20px -8px rgba(158,27,50,.6)}
 #term{border:1px solid #d6ad7e;color:var(--acc);background:linear-gradient(#fff7ea,#ffe2c0);box-shadow:0 4px 0 #d0a272,0 12px 20px -8px rgba(58,26,20,.35)}
 #vm:hover,#term:hover{transform:translateY(-2px)}#vm:active,#term:active{transform:translateY(3px)}
@@ -58,12 +58,40 @@ select option{background:#fff1de}input[type=range],input[type=checkbox]{accent-c
 #mic.rec{background:linear-gradient(#d33a52,#b0243a)}
 #orbbox.full{z-index:50}#orbbox.full #nodes,#orbbox.full #vm,#orbbox.full #logo{display:none}#orbbox.full ~ #chat,#orbbox.full ~ #panel{display:none}
 #orbbox.full #hud{right:0;bottom:40px}#orbbox.full #cap{display:block}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,#9e1b3226,transparent) 18% 30%/42% 42% no-repeat,radial-gradient(closest-side,#e8a86a55,transparent) 82% 72%/48% 48% no-repeat;animation:drift 20s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,-3%) scale(1.1)}}@keyframes up{from{opacity:0;transform:translateY(8px)}}@keyframes pulse{50%{opacity:.25}}
+.m{animation:up .28s ease both}.typing{animation:pulse 1s infinite}
+#dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:10px;background:#c9a37a;vertical-align:middle;box-shadow:0 0 8px #9e1b3255}
+#lock{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(239,210,171,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#lock .card{width:min(360px,90vw);gap:12px;text-align:center}
+#lk{background:rgba(255,247,234,.92);color:var(--tx);border:1px solid #e3c39a;border-radius:12px;padding:12px;font:inherit;text-align:center;letter-spacing:.3em}#lk:focus{outline:none;border-color:var(--acc)}
+#lke{color:var(--red);min-height:1.3em;font-size:13px}
 @media(max-width:900px){#logo{left:18px;top:14px;font-size:17px}
 #nodes{left:0;right:0;top:54px;transform:none;flex-direction:row;overflow-x:auto;padding:6px 14px 14px;gap:9px}
 .node{min-width:0;padding:9px 13px;white-space:nowrap;flex:none;letter-spacing:.14em}
 #hud{right:0;bottom:calc(46vh + 10px);gap:8px}#wv{display:none}
 #chat{left:0;right:0;top:auto;bottom:0;width:auto;height:46vh;border-radius:26px 26px 0 0;padding:14px}
 #panel{left:50%;max-height:62vh}#orbbox.full #hud{bottom:40px}}
+/* ===== 3D STYLE PASS ===== */
+body{font-family:var(--sans)}
+#nodes{perspective:700px}
+.node{transform:rotateY(12deg);transform-origin:left center;box-shadow:0 5px 0 #d0a272,0 16px 22px -10px rgba(58,26,20,.45),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(120,60,20,.08)}
+.node:hover{transform:rotateY(0) translateX(8px) translateZ(24px);box-shadow:0 7px 0 #d0a272,0 22px 28px -10px rgba(58,26,20,.45),inset 0 1px 0 #fff}
+.node:active{transform:rotateY(0) translateX(8px) translateY(3px);box-shadow:0 2px 0 #d0a272,0 6px 10px -6px rgba(58,26,20,.4)}
+.node.on{transform:rotateY(0) translateX(14px) translateZ(30px);box-shadow:0 5px 0 #6a0f20,0 20px 30px -10px rgba(158,27,50,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,0) 38%,rgba(158,27,50,.06))}
+#lock .card{position:relative}
+#chat{transform:perspective(1500px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .25s ease-out;transform-origin:right center}
+#panel{transform:translate(-50%,-44%) perspective(1000px) rotateX(22deg) scale(.94)}
+#panel.open{transform:translate(-50%,-50%) perspective(1000px) rotateX(0) scale(1)}
+#status{padding:7px 18px;border-radius:20px;background:rgba(255,247,234,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 18px -10px rgba(110,25,40,.5),inset 0 1px 0 #fff}
+#vm{box-shadow:0 5px 0 #6a0f20,0 16px 22px -10px rgba(158,27,50,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+#term{box-shadow:0 5px 0 #d0a272,0 16px 22px -10px rgba(58,26,20,.4),inset 0 1px 0 #fff}
+.chip,.sm,.applink{box-shadow:0 3px 0 #d0a272,0 8px 12px -6px rgba(58,26,20,.35),inset 0 1px 0 #fff}
+.btn{box-shadow:0 3px 0 #6a0f20,0 8px 14px -6px rgba(158,27,50,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.u{box-shadow:0 10px 18px -10px rgba(158,27,50,.55),inset 0 1px 0 rgba(255,255,255,.6)}
+.a{box-shadow:0 10px 18px -12px rgba(58,26,20,.5),inset 0 1px 0 #fff}
+@media(max-width:900px){#chat{transform:none}.node,.node:hover,.node:active{transform:none}.node.on{transform:translateY(-3px)}}
 </style></head><body>
 <div id="orbbox"><canvas id="cv"></canvas><svg id="lines"></svg>
  <div id="logo">JARVIS<small>personal assistant</small></div>
@@ -71,18 +99,20 @@ select option{background:#fff1de}input[type=range],input[type=checkbox]{accent-c
  <div id="cap"></div>
  <div id="hud"><div id="status">STANDBY</div><canvas id="wv" width="220" height="28"></canvas><div id="acts"><button id="vm">◉ VOICE MODE</button><button id="term">TERMINATE</button></div></div>
 </div>
-<div class="card" id="chat"><h3>Conversation</h3><div id="log"></div><div id="chips"></div>
- <div id="bar"><input id="inp" placeholder="Type to JARVIS..." autocomplete="off"><button class="btn" id="mic">🎤</button><button class="btn" id="send">➤</button></div></div>
+<div class="card" id="chat"><h3>Conversation<span id="dot"></span></h3><div id="log"></div><div id="chips"></div>
+ <div id="bar"><input id="inp" placeholder="Type to JARVIS..." autocomplete="off"><button class="btn" id="cam" title="Photo">📷</button><input type="file" id="file" accept="image/*" hidden><button class="btn" id="mic">🎤</button><button class="btn" id="send">➤</button></div></div>
+<div id="lock"><div class="card"><h3>JARVIS is locked</h3><input id="lk" type="password" placeholder="Passcode" autocomplete="current-password"><button class="btn" id="lkb" style="padding:12px">UNLOCK</button><div id="lke"></div></div></div>
 <div class="card" id="panel"><button id="pclose">✕</button><div id="pbody"></div></div>
 <div id="livebox" style="display:none"><h3>Global map</h3><canvas id="map"></canvas><h3>Agent office</h3><canvas id="off"></canvas><h3>System feed</h3><div id="feed"></div></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
-const S=Object.assign({mem:[],hist:[],voice:true,wake:false,rate:1,pitch:1,acc:"#9e1b32",lang:"en-IN",vname:"",api:"",apps:[],contacts:[],rem:[],web:true,cc:"91"},LS("jv2")||{});S.wake=false;if(S.acc==="#19e6c1"||S.acc==="#9e1b32")S.acc="#9e1b32";
-const save=()=>LS("jv2",{mem:S.mem,hist:S.hist.slice(-40),voice:S.voice,rate:S.rate,pitch:S.pitch,acc:S.acc,lang:S.lang,vname:S.vname,api:S.api,apps:S.apps,contacts:S.contacts,rem:S.rem,web:S.web,cc:S.cc});
+const S=Object.assign({mem:[],hist:[],voice:true,wake:false,rate:1,pitch:1,acc:"#9e1b32",lang:"en-IN",vname:"",api:"",apps:[],contacts:[],rem:[],web:true,cc:"91",pass:""},LS("jv2")||{});S.wake=false;if(S.acc==="#19e6c1"||S.acc==="#9e1b32")S.acc="#9e1b32";
+const save=()=>LS("jv2",{mem:S.mem,hist:S.hist.slice(-40),voice:S.voice,rate:S.rate,pitch:S.pitch,acc:S.acc,lang:S.lang,vname:S.vname,api:S.api,apps:S.apps,contacts:S.contacts,rem:S.rem,web:S.web,cc:S.cc,pass:S.pass});
+const hdr=()=>S.pass?{"Content-Type":"application/json","X-Passcode":S.pass}:{"Content-Type":"application/json"};
 const API=()=>S.api||(location.protocol.startsWith("http")?location.origin:"http://localhost:5000");
-let vm=false,wl=null,CX=0,CY=0,tlt=.4,drag=false,lx=0,ly=0,rgb=[201,164,92],mode="idle",busy=false,speaking=false,msgs=0,online=null,lats=[],memT=0,cur="memory",t0=Date.now(),speed=.004;
+let px=0,py=0,quietGo=false,acts=[],mcpInfo=[],pendingImg=null,vm=false,wl=null,CX=0,CY=0,tlt=.4,drag=false,lx=0,ly=0,rgb=[201,164,92],mode="idle",busy=false,speaking=false,msgs=0,online=null,lats=[],memT=0,cur="memory",t0=Date.now(),speed=.004;
 function accent(h){S.acc=h;document.documentElement.style.setProperty("--acc",h);rgb=[1,3,5].map(i=>parseInt(h.substr(i,2),16))}accent(S.acc);
 const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\n/g,"<br>");
@@ -99,18 +129,22 @@ function sp3(lat,lon,r,ry,tl){const cl=Math.cos(lat),x=cl*Math.sin(lon),y=Math.s
  const x1=x*Math.cos(ry)+z*Math.sin(ry),z1=-x*Math.sin(ry)+z*Math.cos(ry);return[x1*r,(y*Math.cos(tl)-z1*Math.sin(tl))*r,(y*Math.sin(tl)+z1*Math.cos(tl))*r]}
 function rp(r,a,b,t){const x=Math.cos(t)*r,y=Math.sin(t)*r,y1=y*Math.cos(a),z1=y*Math.sin(a);return[x*Math.cos(b)-y1*Math.sin(b),x*Math.sin(b)+y1*Math.cos(b),z1]}
 function seg(a,b,col,aF,aB,w){cx.strokeStyle="rgba("+col+","+((a[2]+b[2])>=0?aF:aB)+")";cx.lineWidth=w;cx.beginPath();cx.moveTo(CX+a[0],CY-a[1]);cx.lineTo(CX+b[0],CY-b[1]);cx.stroke()}
+const DUST=Array.from({length:46},()=>({x:Math.random(),y:Math.random(),z:Math.random(),s:.4+Math.random()}));
+addEventListener("pointermove",e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;if(innerWidth>900){const c=$("#chat");c.style.setProperty("--ry",(-px*5)+"deg");c.style.setProperty("--rx",(py*4)+"deg")}});
 const RINGS=[[1.34,1.15,.25],[1.52,-.5,1.1],[1.2,.35,2.4]];
 function drawRings(front,R,col,dp,cxm,cym,T,lvl){RINGS.forEach((rg,k)=>{const r=rg[0]*R,b0=rg[2]+rot*.15*(k+1);let pv=null;
  for(let j=0;j<=100;j++){const p=rp(r,rg[1],b0,j/100*6.283);if(pv&&(((pv[2]+p[2])>=0)===front))seg(pv,p,col,front?.95:.3,.3,(k?1.2:1.8)*dp);pv=p}
- const d=rp(r,rg[1],b0,T/(2200-k*300)*(k%2?-1:1)*(1+lvl*1.6)+k*2);if((d[2]>=0)===front){cx.fillStyle="rgb("+col+")";cx.beginPath();cx.arc(cxm+d[0],cym-d[1],(3.6+lvl*2)*dp*(front?1:.7),0,6.283);cx.fill()}})}
+ const d=rp(r,rg[1],b0,T/(2200-k*300)*(k%2?-1:1)*(1+lvl*1.6)+k*2);if((d[2]>=0)===front){{const br=(5+lvl*2.5)*dp*(front?1:.75),bx=cxm+d[0],by=cym-d[1],mg=cx.createRadialGradient(bx-br*.35,by-br*.35,br*.1,bx,by,br);mg.addColorStop(0,"#fff6e8");mg.addColorStop(.5,"rgb("+col+")");mg.addColorStop(1,"#5a0d1b");cx.fillStyle=mg;cx.beginPath();cx.arc(bx,by,br,0,6.283);cx.fill()}}})}
 cv.addEventListener("pointerdown",e=>{drag=true;lx=e.clientX;ly=e.clientY;cv.style.cursor="grabbing";if($("#panel").classList.contains("open"))closePanel();try{cv.setPointerCapture(e.pointerId)}catch(x){}});
 cv.addEventListener("pointermove",e=>{if(!drag)return;rot+=(e.clientX-lx)*.01;tlt=Math.max(-.2,Math.min(.9,tlt+(e.clientY-ly)*.004));lx=e.clientX;ly=e.clientY});
 ["pointerup","pointercancel"].forEach(ev=>cv.addEventListener(ev,()=>{drag=false;cv.style.cursor="grab"}));
 (function draw(){const T=Date.now(),lvl=mode==="idle"?0:.5+.5*Math.sin(T/(mode==="think"?110:190)),dp=devicePixelRatio;if(!drag)rot+=speed*.5;cx.clearRect(0,0,W,H);
- const desk=innerWidth>900&&!vm,col=rgb.join(","),tl=tlt,R=vm?Math.min(W,H)*.25:desk?Math.min(W-560*dp,H)*.25:Math.min(W,H)*.19,
-  bob=Math.sin(T/900)*5*dp,cxm=vm?W/2:desk?W/2-105*dp:W/2,cym=(vm?H/2:desk?H/2-20*dp:H*.28)+bob;CX=cxm;CY=cym;
+ const desk=innerWidth>900&&!vm,col=rgb.join(","),tl=tlt+py*.18,R=vm?Math.min(W,H)*.25:desk?Math.min(W-560*dp,H)*.25:Math.min(W,H)*.19,
+  bob=Math.sin(T/900)*5*dp,cxm=(vm?W/2:desk?W/2-105*dp:W/2)+px*16*dp,cym=(vm?H/2:desk?H/2-20*dp:H*.28)+bob;CX=cxm;CY=cym;
  const g=cx.createRadialGradient(cxm,cym,R*.5,cxm,cym,R*2.2);g.addColorStop(0,"rgba("+col+","+(.14+.14*lvl)+")");g.addColorStop(1,"rgba("+col+",0)");cx.fillStyle=g;cx.fillRect(0,0,W,H);
  cx.save();cx.translate(cxm,cym+R*1.62-bob*.6);cx.scale(1,.16);const sg=cx.createRadialGradient(0,0,0,0,0,R*1.25);sg.addColorStop(0,"rgba(110,25,40,.35)");sg.addColorStop(1,"rgba(110,25,40,0)");cx.fillStyle=sg;cx.beginPath();cx.arc(0,0,R*1.25,0,6.283);cx.fill();cx.restore();
+ DUST.forEach(d=>{d.y-=d.s*.0004;if(d.y<-.05)d.y=1.05;cx.fillStyle="rgba("+col+","+(.05+.18*d.z)+")";cx.beginPath();cx.arc((d.x+px*d.z*.05)*W,d.y*H,(1+d.z*2.5)*dp,0,6.283);cx.fill()});
+ for(let i=0;i<3;i++){const ph=(T/2200+i/3)%1;cx.save();cx.translate(cxm,cym+R*1.62-bob*.6);cx.scale(1,.16);cx.strokeStyle="rgba("+col+","+((1-ph)*(.16+.3*lvl))+")";cx.lineWidth=3*dp;cx.beginPath();cx.arc(0,0,R*(1+ph*.9),0,6.283);cx.stroke();cx.restore()}
  drawRings(false,R,col,dp,cxm,cym,T,lvl);
  const bd=cx.createRadialGradient(cxm-R*.38,cym-R*.42,R*.05,cxm,cym,R*1.02);bd.addColorStop(0,"#fffaf0");bd.addColorStop(.55,"#f6dcb8");bd.addColorStop(1,"#d9a97a");
  cx.fillStyle=bd;cx.beginPath();cx.arc(cxm,cym,R,0,6.283);cx.fill();
@@ -161,13 +195,13 @@ function panel(k,quiet){cur=k||cur;if(k&&!quiet)$("#panel").classList.add("open"
  if(cur==="remind"){const L=S.rem.filter(r=>!r.done).sort((a,b)=>a.t-b.t);p.innerHTML='<h3>Reminders</h3><div style="color:var(--dm);margin-bottom:6px">Say: remind me to call mom at 5 pm · remind me in 20 minutes to drink water</div>'+(L.length?L.map(r=>'<div class="mem"><span>'+esc(r.w)+' <small style="color:var(--dm)">'+new Date(r.t).toLocaleString()+'</small></span><b data-id="'+r.id+'">✕</b></div>').join(""):'<div style="color:var(--dm)">No upcoming reminders.</div>')+((window.Notification&&Notification.permission!=="granted")?'<div class="row"><button class="sm" id="rn">ENABLE NOTIFICATIONS</button></div>':"");
   p.querySelectorAll("b").forEach(b=>b.onclick=()=>{S.rem=S.rem.filter(r=>String(r.id)!==b.dataset.id);save();panel()});
   if($("#rn"))$("#rn").onclick=()=>Notification.requestPermission().then(()=>panel())}
- if(cur==="apps"){p.innerHTML='<h3>Apps</h3><div style="color:var(--dm);margin-bottom:6px">Say: open <i>any app</i>. Or add your own below.</div><div id="qa" style="display:flex;flex-wrap:wrap;gap:6px"></div><h3 style="margin-top:12px">My apps</h3>'+(S.apps.length?S.apps.map((a,i)=>'<div class="mem"><span>'+esc(a.n)+' <small style="color:var(--dm)">'+esc(a.p||a.u)+'</small></span><b data-i="'+i+'">✕</b></div>').join(""):'<div style="color:var(--dm)">None yet.</div>')+'<div class="row"><input id="an" placeholder="App name"><input id="ap" placeholder="package or https link"><button class="sm" id="aa">ADD</button></div>';
+ if(cur==="apps"){p.innerHTML='<h3>Apps</h3><div style="color:var(--dm);margin-bottom:6px">Say: open <i>any app</i>. Or add your own below.</div><div class="mem" style="margin-bottom:8px"><span>AI-connected apps</span><strong style="color:'+(mcpInfo.length?"#2f7a4f":"var(--dm)")+'">'+(mcpInfo.length?esc(mcpInfo.join(", ")):"none yet")+'</strong></div><div id="qa" style="display:flex;flex-wrap:wrap;gap:6px"></div><h3 style="margin-top:12px">My apps</h3>'+(S.apps.length?S.apps.map((a,i)=>'<div class="mem"><span>'+esc(a.n)+' <small style="color:var(--dm)">'+esc(a.p||a.u)+'</small></span><b data-i="'+i+'">✕</b></div>').join(""):'<div style="color:var(--dm)">None yet.</div>')+'<div class="row"><input id="an" placeholder="App name"><input id="ap" placeholder="package or https link"><button class="sm" id="aa">ADD</button></div>';
   ["whatsapp","youtube","instagram","gmail","maps","camera","settings","spotify","phonepe","amazon","chrome","zomato"].forEach(n=>{const b=document.createElement("button");b.className="chip";b.textContent=n;b.onclick=async()=>{bubble("a",await openApp(n))};$("#qa").appendChild(b)});
   p.querySelectorAll("b").forEach(b=>b.onclick=()=>{S.apps.splice(+b.dataset.i,1);save();panel()});
   $("#aa").onclick=()=>{const n=$("#an").value.trim().toLowerCase(),v=$("#ap").value.trim();if(!n||!v)return;if(pkgOk(v))S.apps.push({n,p:v});else if(urlOk(v))S.apps.push({n,u:v});else return log("invalid package or link");save();panel()}}
- if(cur==="skills")p.innerHTML='<h3>Skills</h3>• <b>time</b> / <b>date</b><br>• <b>weather</b> (allow location)<br>• <b>timer 5 minutes</b><br>• <b>calculate 12*8+3</b><br>• <b>remember …</b> / <b>what do you remember</b> / <b>forget all</b><br>• <b>open any app</b> (open whatsapp, open camera, open zomato…)<br>• <b>add app NAME package com.x.y</b> or <b>link https://…</b><br>• <b>call 9876543210</b><br>• <b>search for …</b> (live web answer) · <b>google …</b> (opens browser)<br>• <b>theme red / brown / gold / green / blue</b><br>• <b>message mom hello</b> · <b>sms mom hi</b> · <b>call mom</b><br>• <b>remind me to … at 5 pm</b><br>• <b>clear chat</b><br>• anything else → AI brain<br>• Wake word: turn on in Settings, then say “Jarvis …”';
+ if(cur==="skills")p.innerHTML='<h3>Skills</h3>• <b>time</b> / <b>date</b><br>• <b>weather</b> (allow location)<br>• <b>timer 5 minutes</b><br>• <b>calculate 12*8+3</b><br>• <b>remember …</b> / <b>what do you remember</b> / <b>forget all</b><br>• <b>open any app</b> (open whatsapp, open camera, open zomato…)<br>• <b>add app NAME package com.x.y</b> or <b>link https://…</b><br>• <b>call 9876543210</b><br>• <b>search for …</b> (live web answer) · <b>google …</b> (opens browser)<br>• <b>theme red / brown / gold / green / blue</b><br>• <b>message mom hello</b> · <b>sms mom hi</b> · <b>call mom</b><br>• <b>remind me to … at 5 pm</b><br>• <b>clear chat</b><br>• anything else → the AI agent: it can open apps, message, remind, search the web, read photos and use your connected apps<br>• Wake word: turn on in Settings, then say “Jarvis …”';
  if(cur==="monitor"){const al=lats.length?Math.round(lats.reduce((a,b)=>a+b,0)/lats.length):0,u=Math.floor((Date.now()-t0)/1000);
-  p.innerHTML='<h3>Monitor</h3><div class="row"><span>Backend</span>'+(online===null?"checking…":online?'<b style="color:#2f7a4f">ONLINE</b>':'<b style="color:var(--red)">OFFLINE</b>')+'</div><div class="row"><span>Latency</span>'+al+' ms avg</div><div class="row"><span>Messages</span>'+msgs+'</div><div class="row"><span>Memory</span>'+S.mem.length+' items</div><div class="row"><span>Uptime</span>'+Math.floor(u/60)+"m "+u%60+'s</div><div class="row"><span>Voice in</span>'+(SR?"supported":"needs Chrome")+'</div><div class="row"><span>Server</span>'+esc(API())+'</div>'}
+  p.innerHTML='<h3>Monitor</h3><div class="row"><span>Backend</span>'+(online===null?"checking…":online?'<b style="color:#2f7a4f">ONLINE</b>':'<b style="color:var(--red)">OFFLINE</b>')+'</div><div class="row"><span>Latency</span>'+al+' ms avg</div><div class="row"><span>Messages</span>'+msgs+'</div><div class="row"><span>Memory</span>'+S.mem.length+' items</div><div class="row"><span>Uptime</span>'+Math.floor(u/60)+"m "+u%60+'s</div><div class="row"><span>Voice in</span>'+(SR?"supported":"needs Chrome")+'</div><div class="row"><span>AI apps</span>'+(mcpInfo.length?esc(mcpInfo.join(", ")):"none")+'</div><div class="row"><span>Server</span>'+esc(API())+'</div>'}
  if(cur==="settings")settingsUI(p)}
 function fillVoices(){const s=$("#vs");if(!s||!window.speechSynthesis)return;s.innerHTML='<option value="">Default</option>'+speechSynthesis.getVoices().map(v=>'<option value="'+esc(v.name)+'"'+(v.name===S.vname?" selected":"")+'>'+esc(v.name)+" ("+v.lang+")</option>").join("")}
 function settingsUI(p){p.innerHTML='<h3>Settings</h3><label><input type="checkbox" id="sv" '+(S.voice?"checked":"")+'> Speak replies</label><label><input type="checkbox" id="sw" '+(S.wake?"checked":"")+'> Wake word “Jarvis”</label><label><input type="checkbox" id="sq" '+(S.web?"checked":"")+'> Live web search</label>'+
@@ -261,7 +295,7 @@ const norm=s=>s.toLowerCase().replace(/[^a-z0-9. ]/g,"").replace(/\b(the|app|app
 const intent=(p,w)=>"intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package="+p+";S.browser_fallback_url="+encodeURIComponent(w||"https://play.google.com/store/apps/details?id="+p)+";end";
 function go(label,url,web){const href=(isAnd||!web)?url:web,d=document.createElement("div"),a=document.createElement("a");d.className="m a";a.className="applink";a.href=href;a.textContent="Open "+label;
  if(/^https?:/.test(href))a.target="_blank";d.appendChild(a);$("#log").appendChild(d);$("#log").scrollTop=1e9;
- try{if(/^https?:/.test(href))window.open(href,"_blank");else location.href=href}catch(e){}
+ if(!quietGo)try{if(/^https?:/.test(href))window.open(href,"_blank");else location.href=href}catch(e){}
  log("open: "+label);return"Opening "+label+". If nothing happens, tap the button."}
 async function openApp(raw){const q=norm(raw);if(!q)return"Which app should I open?";
  const w=raw.trim().toLowerCase().replace(/^\w+:\/\//,"");
@@ -270,7 +304,7 @@ async function openApp(raw){const q=norm(raw);if(!q)return"Which app should I op
  if(SYS[q])return go(q,SYS[q]);
  const a=APPS.find(x=>x.n.includes(q))||APPS.find(x=>x.n.some(n=>n.length>2&&q.length>2&&(q.startsWith(n)||n.startsWith(q))));
  if(a)return go(a.n[0],intent(a.p,a.w),a.w);
- try{const r=await fetch(API()+"/app",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:raw})}),j=await r.json();
+ try{const r=await fetch(API()+"/app",{method:"POST",headers:hdr(),body:JSON.stringify({name:raw})}),j=await r.json();
   if(pkgOk(j.package))return go(raw.trim(),intent(j.package,j.web||""),j.web||"https://play.google.com/store/apps/details?id="+j.package)}catch(e){}
  return go(raw.trim()+" (search)","https://play.google.com/store/search?q="+encodeURIComponent(raw)+"&c=apps","https://www.google.com/search?q="+encodeURIComponent(raw))+" I couldn't find that app, so I'm searching for it."}
 
@@ -348,29 +382,59 @@ function local(q){const l=q.toLowerCase().trim();let m;
 /* CHAT */
 function bubble(role,text,cls){const d=document.createElement("div");d.className="m "+(role==="u"?"u":"a")+(cls?" "+cls:"");d.innerHTML=md(text);$("#log").appendChild(d);$("#log").scrollTop=1e9;return d}
 function clearChat(){S.hist=[];save();$("#log").innerHTML="";log("chat cleared")}
-async function ping(){try{const r=await fetch(API()+"/health",{cache:"no-store"});online=r.ok}catch(e){online=false}}
+async function ping(){try{const r=await fetch(API()+"/health",{cache:"no-store"});online=r.ok}catch(e){online=false}$("#dot").style.background=online?"#2f9e5f":"#9e1b32"}
 let srcs=[];
 const WEBRX=/^(search|look up|find out)\b|\b(latest|news|today|tonight|yesterday|current|currently|score|scores|price|prices|trending|who won|release date|stock|live score|right now|this week|update on)\b|\bwho (is|are) (the )?(current|new)\b/;
 function addSrc(el){const L=srcs.filter(x=>/^https?:/.test(x.url));if(!L.length)return;const d=document.createElement("div");d.style.cssText="margin-top:6px;font-size:12px";
  L.forEach((x,i)=>{const a=document.createElement("a");a.href=x.url;a.target="_blank";a.rel="noopener";a.textContent=(i+1)+". "+String(x.title||x.url).slice(0,50);a.style.cssText="display:block;color:var(--acc)";d.appendChild(a)});el.appendChild(d)}
-async function brain(q){srcs=[];const r=await local(q);if(r)return r;const web=S.web&&WEBRX.test(q.toLowerCase());
+async function brain(q){srcs=[];acts=[];const img=pendingImg;pendingImg=null;$("#inp").placeholder="Type to JARVIS...";$("#cam").style.outline="";const r=img?null:await local(q);if(r)return r;const web=!img&&S.web&&WEBRX.test(q.toLowerCase());
  const h=S.hist.slice(-10);while(h.length&&h[0].role!=="user")h.shift();const t=performance.now();if(web)setMode("think","SEARCHING THE WEB");
- try{const res=await fetch(API()+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:h,memory:S.mem,web})});
-  const j=await res.json();lats.push(performance.now()-t);if(lats.length>20)lats.shift();online=res.ok;srcs=j.sources||[];return j.text||j.error||"No reply."}
+ try{const res=await fetch(API()+"/chat",{method:"POST",headers:hdr(),body:JSON.stringify({messages:h,memory:S.mem,web,image:img?{media_type:img.mt,data:img.data}:undefined,now:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16),tz:Intl.DateTimeFormat().resolvedOptions().timeZone,contacts:S.contacts.map(c=>c.n)})});
+  if(res.status===401){S.pass="";save();showLock();return"JARVIS is locked. Enter the passcode."}
+  const j=await res.json();lats.push(performance.now()-t);if(lats.length>20)lats.shift();online=res.ok;srcs=j.sources||[];acts=j.actions||[];return j.text||j.error||"No reply."}
  catch(e){online=false;return"I can't reach my server. Open this page from your Render link, or set the server link in Settings."}}
-async function send(text){text=(text||$("#inp").value).trim();if(!text||busy)return;$("#inp").value="";
- bubble("u",text);S.hist.push({role:"user",content:text});busy=true;msgs++;rip.push({x:Math.random(),y:Math.random(),r:0});
+async function send(text){text=(text||$("#inp").value).trim();if(!text&&pendingImg)text="Describe what you see. If there is text or a question, read it and answer it.";if(!text||busy)return;$("#inp").value="";
+ const ub=bubble("u",text);if(pendingImg){const im=document.createElement("img");im.src=pendingImg.url;im.style.cssText="display:block;max-width:170px;border-radius:10px;margin-bottom:6px";ub.prepend(im)}S.hist.push({role:"user",content:(pendingImg?"[photo] ":"")+text});busy=true;msgs++;rip.push({x:Math.random(),y:Math.random(),r:0});
  setMode("think","THINKING");const sp=bubble("a","…","typing");log("query: "+text.slice(0,28));
- const ans=await brain(text);sp.classList.remove("typing");sp.innerHTML=md(ans);addSrc(sp);S.hist.push({role:"assistant",content:ans});save();
+ const ans=await brain(text);sp.classList.remove("typing");sp.innerHTML=md(ans);addSrc(sp);if(acts.length){const L=acts;acts=[];await runActions(L)}S.hist.push({role:"assistant",content:ans});save();
  busy=false;setMode("idle","STANDBY");if(vm)$("#cap").textContent=ans;speak(ans,vm)}
 $("#send").onclick=()=>send();$("#inp").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
 $("#term").onclick=()=>{if(vm){voiceMode(false);return}if(window.speechSynthesis)speechSynthesis.cancel();if(rec)rec.stop();if(S.wake){wake(false);panel()}setMode("idle","TERMINATED");log("terminated");setTimeout(()=>{if(mode==="idle")setMode("idle","STANDBY")},1500)};
 addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#panel").classList.contains("open"))closePanel();else $("#term").click()}});
 ["time","weather","timer 1 minute","calculate 12*8+3","tell me a joke","what do you remember"].forEach(c=>{const b=document.createElement("button");b.className="chip";b.textContent=c;b.onclick=()=>send(c);$("#chips").appendChild(b)});
 
+/* AGENT ACTIONS (tools the AI asked the phone to run) */
+async function runActions(list){const nav=["open_app","send_message","call_contact","play_music","open_url"];let first=true;
+ const order=[...list.filter(a=>!nav.includes(a.tool)),...list.filter(a=>nav.includes(a.tool))];
+ for(const a of order){const i=a.input||{};if(nav.includes(a.tool)){quietGo=!first||a.tool==="open_url";first=false}
+  try{
+   if(a.tool==="set_reminder"){const t=new Date(i.iso).getTime();if(t>Date.now()){const r={id:Date.now()+Math.random(),t,w:String(i.what||"reminder").slice(0,120),done:false};S.rem.push(r);save();panel();calLinks(r)}else bubble("a","I couldn't set that reminder because the time looks wrong.")}
+   else if(a.tool==="open_app")await openApp(String(i.name||""));
+   else if(a.tool==="send_message"){const m=sendMsg(i.via==="sms"?"sms":"wa",String(i.contact||"")+" "+String(i.text||""));if(/don't have/.test(m))bubble("a","I don't have a saved contact called "+String(i.contact||"that")+". Say: add contact "+String(i.contact||"name")+" 9876543210")}
+   else if(a.tool==="call_contact"){const f=findContact(String(i.contact||""));if(f)go("call "+f.c.n,"tel:+"+fullNum(f.c.t));else bubble("a","I don't have a saved contact called "+String(i.contact||"that")+".")}
+   else if(a.tool==="play_music"){const q=encodeURIComponent(String(i.query||"").slice(0,100)),u=i.service==="spotify"?"https://open.spotify.com/search/"+q:"https://www.youtube.com/results?search_query="+q;go(i.service==="spotify"?"spotify":"youtube",u,u)}
+   else if(a.tool==="open_url"&&/^https:\/\//.test(String(i.url||"")))go(String(i.url).replace(/^https:\/\//,"").slice(0,40),i.url,i.url)
+  }catch(e){}}
+ quietGo=false}
+
+/* LOCK */
+function showLock(){$("#lock").style.display="flex";setTimeout(()=>$("#lk").focus(),50)}
+async function checkLock(){try{const r=await fetch(API()+"/status",{headers:hdr(),cache:"no-store"}),j=await r.json();mcpInfo=j.mcp||[];if(j.passcode&&!j.authed)showLock();else if(cur==="apps")panel()}catch(e){}}
+$("#lkb").onclick=async()=>{try{const r=await fetch(API()+"/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pass:$("#lk").value})}),j=await r.json();
+ if(j.ok){S.pass=$("#lk").value;save();$("#lock").style.display="none";$("#lk").value="";$("#lke").textContent="";checkLock()}else $("#lke").textContent=r.status===429?"Too many tries. Wait a few minutes.":"Wrong passcode."}catch(e){$("#lke").textContent="Can't reach the server."}};
+$("#lk").addEventListener("keydown",e=>{if(e.key==="Enter")$("#lkb").click()});
+
+/* CAMERA / PHOTO */
+$("#cam").onclick=()=>$("#file").click();
+$("#file").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const im=new Image(),u=URL.createObjectURL(f);
+ im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+  const url=c.toDataURL("image/jpeg",.82);pendingImg={mt:"image/jpeg",data:url.split(",")[1],url};URL.revokeObjectURL(u);
+  $("#inp").placeholder="Ask about the photo, or just press send";$("#cam").style.outline="3px solid #ffd9b8";$("#inp").focus()};
+ im.onerror=()=>bubble("a","I couldn't read that image.");im.src=u};
+
 /* PWA + BOOT */
 try{const l=document.createElement("link");l.rel="manifest";l.href=URL.createObjectURL(new Blob([JSON.stringify({name:"JARVIS",short_name:"JARVIS",display:"standalone",start_url:".",background_color:"#efd2ab",theme_color:"#efd2ab"})],{type:"application/json"}));document.head.appendChild(l)}catch(e){}
 S.hist.forEach(h=>bubble(h.role==="user"?"u":"a",h.content));bubble("a","Systems online. Type, tap the mic, or turn on the wake word in Settings.");
 {const ms=S.rem.filter(r=>!r.done&&r.t<=Date.now());if(ms.length){ms.forEach(r=>r.done=true);save();bubble("a","⏰ Missed while you were away: "+ms.map(r=>r.w).join("; "))}}
-panel("memory",true);ping();setInterval(ping,20000);log("boot complete");
+panel("memory",true);ping();checkLock();setInterval(ping,20000);log("boot complete");
 </script></body></html>
