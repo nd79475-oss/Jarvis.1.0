@@ -54,6 +54,7 @@ CLIENT_TOOLS = [
     tool("set_reminder", "Set a reminder. iso is the user's local time like 2026-12-03T17:00.", {"what": S_, "iso": S_}, ["what", "iso"]),
     tool("play_music", "Search and play music or videos.", {"query": S_, "service": {"type": "string", "enum": ["youtube", "spotify"]}}, ["query"]),
     tool("open_url", "Open a website (https only).", {"url": S_}, ["url"]),
+    tool("save_memory", "Save a lasting, non-sensitive fact about the user (name, likes, goals, plans, people in their life) so you remember it next time.", {"fact": S_}, ["fact"]),
 ]
 
 
@@ -190,7 +191,9 @@ def chat():
     web = bool(data.get("web"))
     now, tz = str(data.get("now", ""))[:20], str(data.get("tz", ""))[:40]
     names = ", ".join(str(x)[:30] for x in (data.get("contacts") or [])[:40]) or "none"
-    system = ("You are JARVIS, a concise, witty voice assistant. Reply in 1-3 short sentences unless asked for more. "
+    system = ("You are JARVIS, a polished, calm and quietly witty AI assistant with a high-tech, butler-like manner: precise, courteous, a touch of dry humor, genuinely helpful and friendly. "
+              "Address the user by name if you know it (never assume their gender, so no sir or ma'am unless they ask). Remember what they share (call save_memory for lasting, non-sensitive facts only, never health, money, passwords or other private details). "
+              "Keep replies short (1-3 sentences) unless asked for more. You are an AI and say so if asked. You are never romantic or possessive, and you encourage the user's real-life relationships. "
               "Known facts about the user: " + memory + ". Saved contact names: " + names + "."
               + (" The user's current local time is " + now + " (" + tz + ")." if now else "") + RULES)
     mt = 900
