@@ -109,36 +109,55 @@ body.ready #logo,body.ready #hudtop,body.ready #hud,body.ready #diag{animation:f
 #hud{right:0;bottom:calc(42vh + 8px);gap:6px}#rc{width:50px;height:50px}#mood{display:none}#diag,#brk{display:none}
 #chat{left:0;right:0;top:auto;bottom:0;width:auto;height:42vh;padding:14px;transform:none}#panel{left:50%;max-height:62vh}
 #hudtop{right:16px;top:18px}#clock{font-size:11px}#link{font-size:8px}#orbbox.full #hud{bottom:40px}#orbbox.full #rc{width:84px;height:84px}}
+.node{padding:8px 14px}#nodes{gap:7px}@media(max-height:780px){#diag{display:none}}
+#chat h3{display:flex;align-items:center}#ckb{margin-left:auto;background:rgba(var(--ar),.1);border:1px solid rgba(var(--ar),.4);color:var(--acc);font:700 9px var(--hud);letter-spacing:.12em;padding:4px 8px;cursor:pointer}#ckb:hover{background:var(--acc);color:#02101c}
+#down{position:absolute;right:22px;bottom:128px;width:34px;height:34px;border:1px solid var(--acc);background:rgba(4,18,30,.85);color:var(--acc);font-size:16px;cursor:pointer;opacity:0;pointer-events:none;transition:.2s;z-index:3}#down.on{opacity:1;pointer-events:auto}
+.ma{display:flex;gap:6px;margin-top:7px;opacity:0;transition:.2s}.m:hover .ma{opacity:1}.ma button{background:none;border:1px solid rgba(var(--ar),.3);color:var(--dm);font:700 8px var(--hud);letter-spacing:.14em;padding:3px 7px;cursor:pointer}.ma button:hover{color:var(--acc);border-color:var(--acc)}
+@media(hover:none){.ma{opacity:.7}}
+.m pre{background:rgba(0,0,0,.45);border:1px solid rgba(var(--ar),.2);padding:8px;overflow:auto;font:13px "Courier New",monospace;margin:6px 0;white-space:pre}.m ul,.m ol{margin:4px 0 4px 18px;padding:0}.m li{margin:2px 0}
+.tk.dn span{text-decoration:line-through;opacity:.5}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);padding:9px 20px;background:rgba(4,18,30,.94);border:1px solid var(--acc);color:var(--acc);font:700 10px var(--hud);letter-spacing:.2em;z-index:200;opacity:0;pointer-events:none;transition:.25s;text-transform:uppercase}#toast.on{opacity:1;transform:translateX(-50%)}
+#cmdk{position:fixed;inset:0;z-index:150;display:none;align-items:flex-start;justify-content:center;padding-top:16vh;background:rgba(2,8,14,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#cmdk .card{width:min(520px,92vw);padding:14px;gap:10px}#ck{background:rgba(2,12,22,.8);color:var(--tx);border:1px solid rgba(var(--ar),.4);font:inherit;font-size:17px;padding:12px;outline:none;width:100%}#ck:focus{border-color:var(--acc);box-shadow:0 0 0 2px rgba(var(--ar),.2)}#ckl{max-height:44vh;overflow:auto}
+.ci{padding:9px 12px;cursor:pointer;font:600 11px var(--hud);letter-spacing:.14em;color:var(--tx);border-left:2px solid transparent;text-transform:uppercase}.ci:hover,.ci.on{background:rgba(var(--ar),.16);border-left-color:var(--acc);color:#fff}
 </style></head><body class="pre">
 <div id="intro"><canvas id="ic"></canvas><div id="itop"><span>NEURAL INTERFACE</span><span>SEQUENCE 01 // AWAKENING</span></div><div id="it">J.A.R.V.I.S</div><div id="ip"><b id="ipn">000</b><span>% SYNCHRONIZED</span></div><div id="ib"><span></span></div><div id="il"></div><small id="skip">tap to skip</small></div>
 <div id="orbbox"><div id="brk"><i></i><i></i><i></i><i></i></div><canvas id="cv"></canvas><svg id="lines"></svg>
  <div id="logo">J.A.R.V.I.S<small>just a rather very intelligent system</small></div>
  <div id="hudtop"><div id="clock"></div><div id="link"></div></div>
- <div id="nodes"><button class="node" data-k="memory"><i>◈</i>MEMORY</button><button class="node" data-k="skills"><i>✦</i>SKILLS</button><button class="node" data-k="apps"><i>▦</i>APPS</button><button class="node" data-k="people"><i>☺</i>PEOPLE</button><button class="node" data-k="remind"><i>◷</i>REMIND</button><button class="node" data-k="live"><i>◉</i>LIVE</button><button class="node" data-k="monitor"><i>▣</i>MONITOR</button><button class="node" data-k="settings"><i>✱</i>SETTINGS</button></div>
+ <div id="nodes"><button class="node" data-k="memory"><i>◈</i>MEMORY</button><button class="node" data-k="skills"><i>✦</i>SKILLS</button><button class="node" data-k="apps"><i>▦</i>APPS</button><button class="node" data-k="people"><i>☺</i>PEOPLE</button><button class="node" data-k="remind"><i>◷</i>REMIND</button><button class="node" data-k="tasks"><i>☑</i>TASKS</button><button class="node" data-k="live"><i>◉</i>LIVE</button><button class="node" data-k="monitor"><i>▣</i>MONITOR</button><button class="node" data-k="settings"><i>✱</i>SETTINGS</button></div>
  <div id="diag"><h3>Diagnostics</h3><div id="dgrow"><canvas id="dg" width="128" height="128"></canvas><div>CORE<br><b>STABLE</b></div></div>
   <div class="mt"><span>POWER</span><i><b id="m1"></b></i><em id="v1"></em></div><div class="mt"><span>LINK</span><i><b id="m2"></b></i><em id="v2"></em></div><div class="mt"><span>LATENCY</span><i><b id="m3"></b></i><em id="v3"></em></div><div class="mt"><span>MEMORY</span><i><b id="m4"></b></i><em id="v4"></em></div></div>
  <div id="cap"></div>
  <div id="hud"><canvas id="rc" width="192" height="192" title="Tap to talk"></canvas><div id="status">STANDBY</div><div id="mood"></div><div id="acts"><button id="vm">◉ VOICE MODE</button><button id="term">TERMINATE</button></div></div>
 </div>
-<div class="card" id="chat"><h3>Comms channel<span id="dot"></span></h3><div id="log"></div><div id="chips"></div>
+<div class="card" id="chat"><h3>Comms channel<span id="dot"></span><button id="ckb" title="Commands (Ctrl+K)">⌘K</button></h3><div id="log"></div><button id="down" title="Latest">↓</button><div id="chips"></div>
  <div id="bar"><input id="inp" placeholder="Type to JARVIS..." autocomplete="off"><button class="btn" id="cam" title="Photo">📷</button><input type="file" id="file" accept="image/*" hidden><button class="btn" id="mic">🎤</button><button class="btn" id="send">➤</button></div></div>
 <div id="lock"><div class="card"><h3>Access restricted</h3><input id="lk" type="password" placeholder="Access code" autocomplete="current-password"><button class="btn" id="lkb" style="padding:12px">AUTHENTICATE</button><div id="lke"></div></div></div>
 <div class="card" id="panel"><button id="pclose">✕</button><div id="pbody"></div></div>
+<div id="toast"></div>
+<div id="cmdk"><div class="card"><input id="ck" placeholder="Type a command…  (Esc to close)" autocomplete="off"><div id="ckl"></div></div></div>
 <div id="livebox" style="display:none"><h3>Global map</h3><canvas id="map"></canvas><h3>Agent office</h3><canvas id="off"></canvas><h3>System feed</h3><div id="feed"></div></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
-const S=Object.assign({mem:[],hist:[],voice:true,wake:false,rate:1,pitch:1,acc:"#19d3ff",lang:"en-IN",vname:"",api:"",apps:[],contacts:[],rem:[],web:true,cc:"91",pass:"",name:""},LS("jv2")||{});S.wake=false;if(!/^#(19d3ff|ffb02e|ff3b4a|3dff9a|e8f4ff)$/i.test(S.acc))S.acc="#19d3ff";
-const save=()=>LS("jv2",{mem:S.mem,hist:S.hist.slice(-40),voice:S.voice,rate:S.rate,pitch:S.pitch,acc:S.acc,lang:S.lang,vname:S.vname,api:S.api,apps:S.apps,contacts:S.contacts,rem:S.rem,web:S.web,cc:S.cc,pass:S.pass,name:S.name});
+const S=Object.assign({mem:[],hist:[],voice:true,wake:false,rate:1,pitch:1,acc:"#19d3ff",lang:"en-IN",vname:"",api:"",apps:[],contacts:[],rem:[],web:true,cc:"91",pass:"",name:"",tasks:[]},LS("jv2")||{});S.wake=false;if(!/^#(19d3ff|ffb02e|ff3b4a|3dff9a|e8f4ff)$/i.test(S.acc))S.acc="#19d3ff";
+const save=()=>LS("jv2",{mem:S.mem,hist:S.hist.slice(-40),voice:S.voice,rate:S.rate,pitch:S.pitch,acc:S.acc,lang:S.lang,vname:S.vname,api:S.api,apps:S.apps,contacts:S.contacts,rem:S.rem,web:S.web,cc:S.cc,pass:S.pass,name:S.name,tasks:S.tasks});
 const hdr=()=>S.pass?{"Content-Type":"application/json","X-Passcode":S.pass}:{"Content-Type":"application/json"};
 const API=()=>S.api||(location.protocol.startsWith("http")?location.origin:"http://localhost:5000");
 let ready=false,ent=0,spx=0,spy=0,ef=0,px=0,py=0,quietGo=false,acts=[],mcpInfo=[],pendingImg=null,vm=false,wl=null,CX=0,CY=0,tlt=.4,drag=false,lx=0,ly=0,rgb=[25,211,255],mode="idle",busy=false,speaking=false,msgs=0,online=null,lats=[],memT=0,cur="memory",t0=Date.now(),speed=.004;
 function accent(h){S.acc=h;document.documentElement.style.setProperty("--acc",h);rgb=[1,3,5].map(i=>parseInt(h.substr(i,2),16));document.documentElement.style.setProperty("--ar",rgb.join(","))}accent(S.acc);
 const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\n/g,"<br>");
+const md=t=>{const e=esc(t),B=[];let x=e.replace(/```(?:\w+)?\n?([\s\S]*?)```/g,(_,c)=>{B.push(c.replace(/\n$/,""));return"\u0000"+(B.length-1)+"\u0000"});
+ x=x.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener" style="color:var(--acc)">$1</a>');
+ const out=[];let ls=null;for(const l of x.split("\n")){let m;
+  if(m=l.match(/^\s*[-*•]\s+(.*)$/)){if(ls!=="ul"){if(ls)out.push("</"+ls+">");out.push("<ul>");ls="ul"}out.push("<li>"+m[1]+"</li>")}
+  else if(m=l.match(/^\s*\d+[.)]\s+(.*)$/)){if(ls!=="ol"){if(ls)out.push("</"+ls+">");out.push("<ol>");ls="ol"}out.push("<li>"+m[1]+"</li>")}
+  else{if(ls){out.push("</"+ls+">");ls=null}out.push((m=l.match(/^#{1,3}\s+(.*)$/))?"<b>"+m[1]+"</b><br>":l+"<br>")}}
+ if(ls)out.push("</"+ls+">");return out.join("").replace(/(<br>)+$/,"").replace(/\u0000(\d+)\u0000/g,(_,i)=>"<pre>"+B[i]+"</pre>")};
 const MOODS=["At your service","All systems nominal","Awaiting instructions","Standing by"];
-function setMode(m,label){mode=m;$("#status").textContent=label||m.toUpperCase();speed={idle:.004,listen:.015,think:.025,speak:.03}[m];$("#mood").textContent=m==="listen"?"Listening…":m==="think"?"Processing…":m==="speak"?"Responding…":MOODS[Math.floor(Math.random()*MOODS.length)]}
+function setMode(m,label){mode=m;$("#status").style.color=m==="think"?"var(--amb)":m==="listen"?"var(--ok)":"var(--acc)";$("#status").textContent=label||m.toUpperCase();speed={idle:.004,listen:.015,think:.025,speak:.03}[m];$("#mood").textContent=m==="listen"?"Listening…":m==="think"?"Processing…":m==="speak"?"Responding…":MOODS[Math.floor(Math.random()*MOODS.length)]}
 function log(t){const d=document.createElement("div");d.textContent=new Date().toLocaleTimeString()+"  "+t;$("#feed").prepend(d);if($("#feed").children.length>60)$("#feed").lastChild.remove()}
 
 /* ORB + WAVE */
@@ -251,7 +270,7 @@ $("#orbbox").addEventListener("scroll",e=>{e.target.scrollTop=0;e.target.scrollL
 /* NODE LINES */
 function lines(){const b=$("#orbbox").getBoundingClientRect(),R=Math.min(b.width,b.height)*.25*1.6,X=b.width/2,Y=b.height/2-10;let d="";
  $$(".node").forEach((n,i)=>{const r=n.getBoundingClientRect(),x=r.right-b.left,y=r.top+r.height/2-b.top;
-  d+='<path class="'+(n.dataset.k===cur?"on":"")+'" d="M'+x+' '+y+' H'+(x+22+i*14)+' V'+(Y+(i-($$('.node').length-1)/2)*14)+' H'+(X-R)+'"/>'});$("#lines").innerHTML=d}
+  d+='<path class="'+(n.dataset.k===cur?"on":"")+'" d="M'+x+''+y+' H'+(x+22+i*14)+' V'+(Y+(i-($$('.node').length-1)/2)*14)+' H'+(X-R)+'"/>'});$("#lines").innerHTML=d}
 addEventListener("resize",()=>{rs();lines()});rs();setTimeout(lines,60);
 
 /* MAP + OFFICE */
@@ -285,11 +304,16 @@ function panel(k,quiet){cur=k||cur;if(k&&!quiet)$("#panel").classList.add("open"
  if(cur==="remind"){const L=S.rem.filter(r=>!r.done).sort((a,b)=>a.t-b.t);p.innerHTML='<h3>Reminders</h3><div style="color:var(--dm);margin-bottom:6px">Say: remind me to call mom at 5 pm · remind me in 20 minutes to drink water</div>'+(L.length?L.map(r=>'<div class="mem"><span>'+esc(r.w)+' <small style="color:var(--dm)">'+new Date(r.t).toLocaleString()+'</small></span><b data-id="'+r.id+'">✕</b></div>').join(""):'<div style="color:var(--dm)">No upcoming reminders.</div>')+((window.Notification&&Notification.permission!=="granted")?'<div class="row"><button class="sm" id="rn">ENABLE NOTIFICATIONS</button></div>':"");
   p.querySelectorAll("b").forEach(b=>b.onclick=()=>{S.rem=S.rem.filter(r=>String(r.id)!==b.dataset.id);save();panel()});
   if($("#rn"))$("#rn").onclick=()=>Notification.requestPermission().then(()=>panel())}
+ if(cur==="tasks"){const dn=S.tasks.filter(t=>t.done);p.innerHTML='<h3>Tasks</h3><div class="row"><input id="tn" placeholder="Add a task, then press Enter"><button class="sm" id="ta">ADD</button></div>'+(S.tasks.length?S.tasks.map(t=>'<div class="mem tk'+(t.done?" dn":"")+'"><label style="margin:0;display:flex;gap:10px;align-items:center;cursor:pointer;flex:1"><input type="checkbox" data-id="'+t.id+'" '+(t.done?"checked":"")+'><span>'+esc(t.t)+'</span></label><b data-id="'+t.id+'">✕</b></div>').join(""):'<div style="color:var(--dm)">Nothing to do. Say: add buy milk to my tasks</div>')+(dn.length?'<div class="row"><button class="sm" id="tc">CLEAR DONE ('+dn.length+')</button></div>':"");
+  p.querySelectorAll("b[data-id]").forEach(b=>b.onclick=()=>{S.tasks=S.tasks.filter(t=>String(t.id)!==b.dataset.id);save();panel()});
+  p.querySelectorAll("input[type=checkbox]").forEach(c=>c.onchange=()=>{const t=S.tasks.find(x=>String(x.id)===c.dataset.id);if(t){t.done=c.checked;save();panel()}});
+  const add=()=>{const v=$("#tn").value.trim();if(v)addTask(v)};$("#ta").onclick=add;$("#tn").addEventListener("keydown",e=>{if(e.key==="Enter")add()});
+  if($("#tc"))$("#tc").onclick=()=>{S.tasks=S.tasks.filter(t=>!t.done);save();panel()}}
  if(cur==="apps"){p.innerHTML='<h3>Apps</h3><div style="color:var(--dm);margin-bottom:6px">Say: open <i>any app</i>. Or add your own below.</div><div class="mem" style="margin-bottom:8px"><span>AI-connected apps</span><strong style="color:'+(mcpInfo.length?"#3dff9a":"var(--dm)")+'">'+(mcpInfo.length?esc(mcpInfo.join(", ")):"none yet")+'</strong></div><div id="qa" style="display:flex;flex-wrap:wrap;gap:6px"></div><h3 style="margin-top:12px">My apps</h3>'+(S.apps.length?S.apps.map((a,i)=>'<div class="mem"><span>'+esc(a.n)+' <small style="color:var(--dm)">'+esc(a.p||a.u)+'</small></span><b data-i="'+i+'">✕</b></div>').join(""):'<div style="color:var(--dm)">None yet.</div>')+'<div class="row"><input id="an" placeholder="App name"><input id="ap" placeholder="package or https link"><button class="sm" id="aa">ADD</button></div>';
   ["whatsapp","youtube","instagram","gmail","maps","camera","settings","spotify","phonepe","amazon","chrome","zomato"].forEach(n=>{const b=document.createElement("button");b.className="chip";b.textContent=n;b.onclick=async()=>{bubble("a",await openApp(n))};$("#qa").appendChild(b)});
   p.querySelectorAll("b").forEach(b=>b.onclick=()=>{S.apps.splice(+b.dataset.i,1);save();panel()});
   $("#aa").onclick=()=>{const n=$("#an").value.trim().toLowerCase(),v=$("#ap").value.trim();if(!n||!v)return;if(pkgOk(v))S.apps.push({n,p:v});else if(urlOk(v))S.apps.push({n,u:v});else return log("invalid package or link");save();panel()}}
- if(cur==="skills")p.innerHTML='<h3>Skills</h3>• <b>time</b> / <b>date</b><br>• <b>weather</b> (allow location)<br>• <b>timer 5 minutes</b><br>• <b>calculate 12*8+3</b><br>• <b>remember …</b> / <b>what do you remember</b> / <b>forget all</b><br>• <b>open any app</b> (open whatsapp, open camera, open zomato…)<br>• <b>add app NAME package com.x.y</b> or <b>link https://…</b><br>• <b>call 9876543210</b><br>• <b>search for …</b> (live web answer) · <b>google …</b> (opens browser)<br>• <b>theme cyan / gold / red / green / white</b><br>• <b>message mom hello</b> · <b>sms mom hi</b> · <b>call mom</b><br>• <b>remind me to … at 5 pm</b><br>• <b>clear chat</b><br>• anything else → the AI agent: it can open apps, message, remind, search the web, read photos and use your connected apps<br>• Wake word: turn on in Settings, then say “Jarvis …”';
+ if(cur==="skills")p.innerHTML='<h3>Skills</h3>• <b>time</b> / <b>date</b><br>• <b>weather</b> (allow location)<br>• <b>timer 5 minutes</b><br>• <b>calculate 12*8+3</b><br>• <b>remember …</b> / <b>what do you remember</b> / <b>forget all</b><br>• <b>open any app</b> (open whatsapp, open camera, open zomato…)<br>• <b>add app NAME package com.x.y</b> or <b>link https://…</b><br>• <b>call 9876543210</b><br>• <b>search for …</b> (live web answer) · <b>google …</b> (opens browser)<br>• <b>theme cyan / gold / red / green / white</b><br>• <b>message mom hello</b> · <b>sms mom hi</b> · <b>call mom</b><br>• <b>remind me to … at 5 pm</b><br>• <b>add milk to my tasks</b> · <b>show my tasks</b> · <b>done milk</b><br>• <b>good morning</b> / <b>briefing</b> (weather, reminders, tasks)<br>• <b>Ctrl+K</b> or <b>/</b> opens the command palette<br>• <b>quiz me on …</b> (study mode)<br>• <b>clear chat</b><br>• anything else → the AI agent: it can open apps, message, remind, search the web, read photos and use your connected apps<br>• Wake word: turn on in Settings, then say “Jarvis …”';
  if(cur==="monitor"){const al=lats.length?Math.round(lats.reduce((a,b)=>a+b,0)/lats.length):0,u=Math.floor((Date.now()-t0)/1000);
   p.innerHTML='<h3>Monitor</h3><div class="row"><span>Backend</span>'+(online===null?"checking…":online?'<b style="color:#3dff9a">ONLINE</b>':'<b style="color:var(--red)">OFFLINE</b>')+'</div><div class="row"><span>Latency</span>'+al+' ms avg</div><div class="row"><span>Messages</span>'+msgs+'</div><div class="row"><span>Memory</span>'+S.mem.length+' items</div><div class="row"><span>Uptime</span>'+Math.floor(u/60)+"m "+u%60+'s</div><div class="row"><span>Voice in</span>'+(SR?"supported":"needs Chrome")+'</div><div class="row"><span>AI apps</span>'+(mcpInfo.length?esc(mcpInfo.join(", ")):"none")+'</div><div class="row"><span>Server</span>'+esc(API())+'</div>'}
  if(cur==="settings")settingsUI(p)}
@@ -430,7 +454,7 @@ function calLinks(r){const f=t=>new Date(t).toISOString().replace(/[-:]|\.\d{3}/
  b.style.marginLeft="6px";b.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));b.download="reminder.ics";b.textContent="Download .ics";d.append(a,b);$("#log").appendChild(d);$("#log").scrollTop=1e9}
 function setRem(l){const w=parseWhen(l);if(!w)return"When should I remind you? Try: remind me to call mom at 5 pm";
  const what=w.rest.replace(/remind me|set (?:a )?reminder|\breminder\b|\b(?:today|tonight|tomorrow|day after tomorrow)\b|\bat\b/g," ").replace(/\s+/g," ").trim().replace(/^(to|about|that)\s+/,"").replace(/\s+(to|about)$/,"")||"reminder";
- const r={id:Date.now(),t:w.d.getTime(),w:what,done:false};S.rem.push(r);save();panel();calLinks(r);
+ const r={id:Date.now(),t:w.d.getTime(),w:what,done:false};S.rem.push(r);save();panel();calLinks(r);toast("Reminder set");
  if(window.Notification&&Notification.permission==="default")try{Notification.requestPermission()}catch(e){}
  return"Reminder set for "+w.d.toLocaleString([],{weekday:"short",hour:"numeric",minute:"2-digit"})+": "+what+". I'll alert you while this page is open. Tap Save to calendar for a phone alert even after you close it."}
 function fireRem(){const n=Date.now();S.rem.filter(r=>!r.done&&r.t<=n).forEach(r=>{r.done=true;const t="Reminder: "+r.w;bubble("a","⏰ "+t);speak(t,true);log(t);
@@ -444,6 +468,10 @@ async function weather(){try{const p=await new Promise((ok,no)=>navigator.geoloc
 function local(q){const l=q.toLowerCase().trim();let m;
  if(/^(clear|reset) chat/.test(l)){clearChat();return"Chat cleared."}
  if(m=q.match(/^(?:my name is|call me)\s+([A-Za-z][A-Za-z ]{0,20})$/i)){S.name=m[1].trim();if(!S.mem.some(x=>/name is/i.test(x)))S.mem.push("User's name is "+S.name);memT=Date.now()+2500;save();panel();loveBurst(8);return"Pleased to meet you, "+S.name+". Profile updated."}
+ if(/^(?:good morning|briefing|brief me|daily brief(?:ing)?|what'?s my day)\b/.test(l))return briefing();
+ if((m=q.match(/^(?:add|put)\s+(.+?)\s+(?:to|on|in)\s+(?:my\s+)?(?:to-?do|tasks?|shopping|grocery|groceries)(?:\s+list)?$/i))||(m=q.match(/^(?:task|to-?do|todo):?\s+(.+)$/i))){addTask(m[1]);return"Added to your tasks: "+m[1]}
+ if(/^(?:show|list|what are|what's on)\s+(?:my\s+)?(?:tasks?|to-?do|todo)(?:\s+list)?\??$/i.test(l)){const o=S.tasks.filter(t=>!t.done);return o.length?"You have "+o.length+" open task"+(o.length>1?"s":"")+": "+o.map(t=>t.t).join("; ")+".":"No open tasks."}
+ if(m=l.match(/^(?:done|finish|complete|tick)\s+(?:task\s+)?(.+)$/)){const t=S.tasks.find(x=>!x.done&&x.t.toLowerCase().includes(m[1].trim()));if(t){t.done=true;save();panel();toast("Task done");return"Marked done: "+t.t}}
  if(/^(?:remind me|set (?:a )?reminder|reminder)\b/.test(l))return setRem(l);
  if(/^(?:list|show|my) reminders?$/.test(l)){const L=S.rem.filter(r=>!r.done);return L.length?"Upcoming: "+L.map(r=>r.w+" at "+new Date(r.t).toLocaleString([],{weekday:"short",hour:"numeric",minute:"2-digit"})).join("; "):"No upcoming reminders."}
  if(/^(?:clear|delete) (?:all )?reminders$/.test(l)){S.rem=[];save();panel();return"Reminders cleared."}
@@ -453,7 +481,7 @@ function local(q){const l=q.toLowerCase().trim();let m;
   setTimeout(()=>{const t="Timer finished: "+n+" "+m[2];bubble("a",t);speak(t);log(t)},ms);return"Timer started: "+n+" "+m[2]+"."}
  if((m=l.match(/^(?:calc(?:ulate)?|what(?:'s| is))?\s*([\d.\s+\-*/()%^x]+)$/))&&/\d\s*[+\-*/x^%]\s*\d/.test(l)){try{const v=Function('"use strict";return ('+m[1].replace(/x/g,"*").replace(/\^/g,"**")+")")();return"= "+(+v.toFixed(6))}catch(e){}}
  if(/weather|temperature/.test(l))return weather();
- if(m=l.match(/^remember (?:that )?(.+)/)){S.mem.push(q.replace(/^remember (that )?/i,""));memT=Date.now()+2500;save();panel();return"Saved to memory."}
+ if(m=l.match(/^remember (?:that )?(.+)/)){S.mem.push(q.replace(/^remember (that )?/i,""));memT=Date.now()+2500;save();panel();toast("Memory saved");return"Saved to memory."}
  if(/^forget (all|everything)/.test(l)){S.mem=[];save();panel();return"Memory cleared."}
  if(/what do you (remember|know about me)/.test(l))return S.mem.length?"I remember: "+S.mem.join("; "):"My memory is empty.";
  if(m=q.match(/^add app (.+?) (?:package|pkg) ([\w.]+)$/i)){if(!pkgOk(m[2]))return"That package name looks invalid.";S.apps.push({n:m[1].toLowerCase(),p:m[2]});save();panel();return"Added app "+m[1]+"."}
@@ -467,11 +495,11 @@ function local(q){const l=q.toLowerCase().trim();let m;
  if((m=q.match(/^text (.+)$/i))&&findContact(m[1]))return sendMsg("wa",m[1]);
  if(m=l.match(/^(?:open|launch)\s+(.+)/))return openApp(m[1]);
  if(m=l.match(/^google (?:for )?(.+)/)){window.open("https://www.google.com/search?q="+encodeURIComponent(m[1]),"_blank");return"Searching for "+m[1]+"."}
- if(m=l.match(/^theme (cyan|blue|gold|red|green|white)/)){accent({cyan:"#19d3ff",blue:"#19d3ff",gold:"#ffb02e",red:"#ff3b4a",green:"#3dff9a",white:"#e8f4ff"}[m[1]]);save();panel();return"Theme changed."}
+ if(m=l.match(/^theme (cyan|blue|gold|red|green|white)/)){accent({cyan:"#19d3ff",blue:"#19d3ff",gold:"#ffb02e",red:"#ff3b4a",green:"#3dff9a",white:"#e8f4ff"}[m[1]]);save();panel();toast("Theme: "+m[1]);return"Theme changed."}
  return null}
 
 /* CHAT */
-function bubble(role,text,cls){const d=document.createElement("div");d.className="m "+(role==="u"?"u":"a")+(cls?" "+cls:"");d.innerHTML=md(text);$("#log").appendChild(d);$("#log").scrollTop=1e9;return d}
+function bubble(role,text,cls){const d=document.createElement("div");d.className="m "+(role==="u"?"u":"a")+(cls?" "+cls:"");d.innerHTML=md(text);d.dataset.raw=text;$("#log").appendChild(d);if(role==="a"&&cls!=="typing")decorate(d);$("#log").scrollTop=1e9;return d}
 function clearChat(){S.hist=[];save();$("#log").innerHTML="";log("chat cleared")}
 async function ping(){try{const r=await fetch(API()+"/health",{cache:"no-store"});online=r.ok}catch(e){online=false}$("#dot").style.background=online?"#3dff9a":"#ff3b4a"}
 let srcs=[];
@@ -480,27 +508,32 @@ function addSrc(el){const L=srcs.filter(x=>/^https?:/.test(x.url));if(!L.length)
  L.forEach((x,i)=>{const a=document.createElement("a");a.href=x.url;a.target="_blank";a.rel="noopener";a.textContent=(i+1)+". "+String(x.title||x.url).slice(0,50);a.style.cssText="display:block;color:var(--acc)";d.appendChild(a)});el.appendChild(d)}
 async function brain(q){srcs=[];acts=[];const img=pendingImg;pendingImg=null;$("#inp").placeholder="Type to JARVIS...";$("#cam").style.outline="";const r=img?null:await local(q);if(r)return r;const web=!img&&S.web&&WEBRX.test(q.toLowerCase());
  const h=S.hist.slice(-10);while(h.length&&h[0].role!=="user")h.shift();const t=performance.now();if(web)setMode("think","SEARCHING THE WEB");
- try{const res=await fetch(API()+"/chat",{method:"POST",headers:hdr(),body:JSON.stringify({messages:h,memory:S.mem,web,image:img?{media_type:img.mt,data:img.data}:undefined,now:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16),tz:Intl.DateTimeFormat().resolvedOptions().timeZone,contacts:S.contacts.map(c=>c.n)})});
+ try{const res=await post("/chat",JSON.stringify({messages:h,memory:S.mem,web,image:img?{media_type:img.mt,data:img.data}:undefined,now:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16),tz:Intl.DateTimeFormat().resolvedOptions().timeZone,contacts:S.contacts.map(c=>c.n)}));
   if(res.status===401){S.pass="";save();showLock();return"JARVIS is locked. Enter the passcode."}
   const j=await res.json();lats.push(performance.now()-t);if(lats.length>20)lats.shift();online=res.ok;srcs=j.sources||[];acts=j.actions||[];return j.text||j.error||"No reply."}
  catch(e){online=false;return"I can't reach my server. Open this page from your Render link, or set the server link in Settings."}}
 async function send(text){text=(text||$("#inp").value).trim();if(!text&&pendingImg)text="Describe what you see. If there is text or a question, read it and answer it.";if(!text||busy)return;$("#inp").value="";
  const ub=bubble("u",text);if(pendingImg){const im=document.createElement("img");im.src=pendingImg.url;im.style.cssText="display:block;max-width:170px;border-radius:10px;margin-bottom:6px";ub.prepend(im)}S.hist.push({role:"user",content:(pendingImg?"[photo] ":"")+text});busy=true;msgs++;rip.push({x:Math.random(),y:Math.random(),r:0});
  setMode("think","THINKING");const sp=bubble("a","▮▮▮","typing");log("query: "+text.slice(0,28));
- const ans=await brain(text);sp.classList.remove("typing");sp.innerHTML=md(ans);addSrc(sp);if(acts.length){const L=acts;acts=[];await runActions(L)}S.hist.push({role:"assistant",content:ans});save();
+ const ans=await brain(text);sp.classList.remove("typing");await typeOut(sp,ans);addSrc(sp);if(acts.length){const L=acts;acts=[];await runActions(L)}S.hist.push({role:"assistant",content:ans});save();
  busy=false;setMode("idle","STANDBY");if(vm)$("#cap").textContent=ans;loveBurst(/love|thank|miss you|friend|♥|❤|good (morning|night)/i.test(text)?10:3);speak(ans,vm)}
 $("#send").onclick=()=>send();$("#inp").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
 $("#term").onclick=()=>{if(vm){voiceMode(false);return}if(window.speechSynthesis)speechSynthesis.cancel();if(rec)rec.stop();if(S.wake){wake(false);panel()}setMode("idle","TERMINATED");log("terminated");setTimeout(()=>{if(mode==="idle")setMode("idle","STANDBY")},1500)};
-addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#panel").classList.contains("open"))closePanel();else $("#term").click()}});
-["time","weather","timer 1 minute","calculate 12*8+3","tell me a joke","what do you remember"].forEach(c=>{const b=document.createElement("button");b.className="chip";b.textContent=c;b.onclick=()=>send(c);$("#chips").appendChild(b)});
+addEventListener("keydown",e=>{const ck=$("#cmdk").style.display==="flex";
+ if(e.key==="Escape"){if(ck)ckClose();else if($("#panel").classList.contains("open"))closePanel();else $("#term").click();return}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();ck?ckClose():ckOpen();return}
+ if(ck){if(e.key==="ArrowDown"){e.preventDefault();ckMove(1)}else if(e.key==="ArrowUp"){e.preventDefault();ckMove(-1)}else if(e.key==="Enter"){e.preventDefault();const c=ckCur[ckSel];if(c){ckClose();c.f()}}return}
+ if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")){e.preventDefault();ckOpen()}});
+["briefing","weather","latest news","timer 1 minute","tell me a joke","show my tasks"].forEach(c=>{const b=document.createElement("button");b.className="chip";b.textContent=c;b.onclick=()=>send(c);$("#chips").appendChild(b)});
 
 /* AGENT ACTIONS (tools the AI asked the phone to run) */
 async function runActions(list){const nav=["open_app","send_message","call_contact","play_music","open_url"];let first=true;
  const order=[...list.filter(a=>!nav.includes(a.tool)),...list.filter(a=>nav.includes(a.tool))];
  for(const a of order){const i=a.input||{};if(nav.includes(a.tool)){quietGo=!first||a.tool==="open_url";first=false}
   try{
-   if(a.tool==="save_memory"){const f=String(i.fact||"").slice(0,200),nm=f.match(/name is ([A-Za-z]+)/i);if(f&&!S.mem.includes(f)){S.mem.push(f);if(nm)S.name=nm[1];memT=Date.now()+2500;save();panel()}}
+   if(a.tool==="save_memory"){const f=String(i.fact||"").slice(0,200),nm=f.match(/name is ([A-Za-z]+)/i);if(f&&!S.mem.includes(f)){S.mem.push(f);if(nm)S.name=nm[1];memT=Date.now()+2500;save();panel();toast("Memory saved")}}
    else if(a.tool==="set_reminder"){const t=new Date(i.iso).getTime();if(t>Date.now()){const r={id:Date.now()+Math.random(),t,w:String(i.what||"reminder").slice(0,120),done:false};S.rem.push(r);save();panel();calLinks(r)}else bubble("a","I couldn't set that reminder because the time looks wrong.")}
+   else if(a.tool==="add_task")addTask(String(i.text||""))
    else if(a.tool==="open_app")await openApp(String(i.name||""));
    else if(a.tool==="send_message"){const m=sendMsg(i.via==="sms"?"sms":"wa",String(i.contact||"")+" "+String(i.text||""));if(/don't have/.test(m))bubble("a","I don't have a saved contact called "+String(i.contact||"that")+". Say: add contact "+String(i.contact||"name")+" 9876543210")}
    else if(a.tool==="call_contact"){const f=findContact(String(i.contact||""));if(f)go("call "+f.c.n,"tel:+"+fullNum(f.c.t));else bubble("a","I don't have a saved contact called "+String(i.contact||"that")+".")}
@@ -508,6 +541,31 @@ async function runActions(list){const nav=["open_app","send_message","call_conta
    else if(a.tool==="open_url"&&/^https:\/\//.test(String(i.url||"")))go(String(i.url).replace(/^https:\/\//,"").slice(0,40),i.url,i.url)
   }catch(e){}}
  quietGo=false}
+
+/* EXTRAS: toast, tasks, briefing, command palette, message actions, typewriter, retry */
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),1900)}
+function addTask(x){x=String(x||"").trim().slice(0,160);if(!x)return;S.tasks.unshift({id:Date.now()+Math.random(),t:x,done:false});save();panel();toast("Task added")}
+async function briefing(){const d=new Date(),h=d.getHours(),g=h<12?"Good morning":h<17?"Good afternoon":"Good evening",L=[g+(S.name?", "+S.name:"")+". It's "+d.toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"})+", "+d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+"."];
+ const w=await Promise.race([weather(),new Promise(r=>setTimeout(()=>r(""),3500))]);if(/^It is/.test(w))L.push(w);
+ const rem=S.rem.filter(r=>!r.done&&new Date(r.t).toDateString()===d.toDateString()).sort((a,b)=>a.t-b.t);
+ L.push(rem.length?"Today's reminders: "+rem.map(r=>r.w+" at "+new Date(r.t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})).join("; ")+".":"No reminders today.");
+ const o=S.tasks.filter(t=>!t.done);L.push(o.length?"Open tasks ("+o.length+"): "+o.slice(0,5).map(t=>t.t).join("; ")+".":"Your task list is clear.");L.push("Say 'latest news' for headlines.");return L.join("\n")}
+let ckCur=[],ckSel=0;
+const CMDS=()=>[...["memory","skills","apps","people","remind","tasks","live","monitor","settings"].map(k=>({l:"Open "+k,f:()=>panel(k)})),{l:"Voice mode",f:()=>voiceMode(true)},{l:"Daily briefing",f:()=>send("briefing")},{l:"Latest news",f:()=>send("latest news")},{l:"Add a task",f:()=>{panel("tasks");setTimeout(()=>$("#tn")&&$("#tn").focus(),150)}},{l:"Take a photo / upload",f:()=>$("#cam").click()},...["cyan","gold","red","green","white"].map(c=>({l:"Theme: "+c,f:()=>send("theme "+c)})),{l:"Export chat",f:()=>{openPanelSettings()}},{l:"Clear chat",f:clearChat},{l:"Replay intro",f:()=>{try{sessionStorage.removeItem("jv_intro")}catch(e){}location.reload()}}];
+function openPanelSettings(){panel("settings");setTimeout(()=>{const b=$("#ex");if(b)b.click()},200)}
+function ckOpen(){$("#cmdk").style.display="flex";$("#ck").value="";ckList();setTimeout(()=>$("#ck").focus(),30)}
+function ckClose(){$("#cmdk").style.display="none"}
+function ckList(){const q=$("#ck").value.toLowerCase().split(/\s+/).filter(Boolean);ckCur=CMDS().filter(c=>q.every(t=>c.l.toLowerCase().includes(t)));ckSel=0;const box=$("#ckl");box.innerHTML="";ckCur.forEach((c,i)=>{const d=document.createElement("div");d.className="ci"+(i?"":" on");d.textContent=c.l;d.onclick=()=>{ckClose();c.f()};box.appendChild(d)})}
+function ckMove(n){if(!ckCur.length)return;ckSel=(ckSel+n+ckCur.length)%ckCur.length;[...$("#ckl").children].forEach((d,i)=>{d.classList.toggle("on",i===ckSel);if(i===ckSel)d.scrollIntoView({block:"nearest"})})}
+$("#ck").addEventListener("input",ckList);$("#ckb").onclick=ckOpen;$("#cmdk").addEventListener("pointerdown",e=>{if(e.target.id==="cmdk")ckClose()});
+function decorate(el){if(!el||el.querySelector(".ma")||el.querySelector(".applink"))return;const d=document.createElement("div"),b1=document.createElement("button"),b2=document.createElement("button");d.className="ma";b1.textContent="COPY";b2.textContent="SPEAK";
+ b1.onclick=()=>{try{navigator.clipboard.writeText(el.dataset.raw||"").then(()=>toast("Copied"))}catch(e){}};b2.onclick=()=>speak(el.dataset.raw||"",true);d.append(b1,b2);el.appendChild(d)}
+function typeOut(el,text){return new Promise(res=>{const fin=()=>{el.innerHTML=md(text);el.dataset.raw=text;decorate(el);$("#log").scrollTop=1e9;res()};
+ if(text.length>700||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return fin();
+ const step=Math.max(2,Math.ceil(text.length/55));let i=0;const iv=setInterval(()=>{i+=step;if(i>=text.length){clearInterval(iv);fin()}else{el.textContent=text.slice(0,i);$("#log").scrollTop=1e9}},22)})}
+async function post(path,body){for(let i=0;i<3;i++){try{return await fetch(API()+path,{method:"POST",headers:hdr(),body})}catch(e){if(i===2)throw e;toast("Waking the server… retrying");await new Promise(r=>setTimeout(r,6000))}}}
+$("#log").addEventListener("scroll",()=>{const l=$("#log");$("#down").classList.toggle("on",l.scrollHeight-l.scrollTop-l.clientHeight>120)});
+$("#down").onclick=()=>{$("#log").scrollTo({top:1e9,behavior:"smooth"})};
 
 /* LOCK */
 function showLock(){$("#lock").style.display="flex";setTimeout(()=>$("#lk").focus(),50)}
@@ -563,6 +621,5 @@ function endIntro(){if(ready)return;ready=true;document.body.classList.remove("p
 try{const l=document.createElement("link");l.rel="manifest";l.href=URL.createObjectURL(new Blob([JSON.stringify({name:"JARVIS",short_name:"JARVIS",display:"standalone",start_url:".",background_color:"#efd2ab",theme_color:"#efd2ab"})],{type:"application/json"}));document.head.appendChild(l)}catch(e){}
 S.hist.forEach(h=>bubble(h.role==="user"?"u":"a",h.content));bubble("a",greet());
 {const ms=S.rem.filter(r=>!r.done&&r.t<=Date.now());if(ms.length){ms.forEach(r=>r.done=true);save();bubble("a","⏰ Missed while you were away: "+ms.map(r=>r.w).join("; "))}}
-panel("memory",true);ping();checkLock();setInterval(ping,20000);log("boot complete");
+panel("memory",true);ping().then(()=>{if(online===false)toast("Server may be waking up…")});checkLock();setInterval(ping,20000);log("boot complete");
 </script></body></html>
- 
